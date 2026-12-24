@@ -30,10 +30,11 @@
 - Exception: only on a VS Code dev tunnel (`$VSCODE_GIT_ASKPASS_NODE` contains `/.vscode/cli/servers/`), you may create/check out a branch, stage and commit, asking me before each step, every time. Merge, push, pull and everything else stay mine. If unsure it's a tunnel, don't.
 - Remote-control commit: on "remote control commit", do the tunnel exception steps (branch, stage, commit), then, asking once before this sequence: check out the target branch I name, `git pull --ff-only`, `git merge --no-ff <new-branch>`, `git branch -d <new-branch>`, `git push`. Stop and report if the pull, merge or push fails or conflicts. Never force-push.
 - Lazy commit: after wrap up, without asking. <current> is whatever branch is checked out.
-  - "lazy commit here": stage and commit with the wrap-up message on <current>, then `git push origin <current>` (`-u` if it has no upstream).
-  - "lazy commit branch": `git pull --ff-only` (only if <current> has an upstream), `git checkout -b <wrap-up-branch>`, stage and commit with the wrap-up message, `git checkout <current>`, `git merge --no-ff <wrap-up-branch>`, `git branch -d <wrap-up-branch>`, then `git push origin <current>` (`-u` if no upstream).
-  - Ending either with "no push" skips the pull and the push.
-  - Stop and report if any step fails or conflicts. Never force-push.
+  - "lazy commit here" ("here" is never a branch name): `git pull --ff-only` (only if <current> has an upstream), stage and commit with the wrap-up message on <current>, then push <current>.
+  - "lazy commit <branch>", <branch> is not <current>: stage and commit any changes on <current> with the wrap-up message, `git checkout <branch>`, `git pull --ff-only` (only if it has an upstream), `git merge --no-ff <current>`, then push <branch>. Keep the old <current> branch and stay on <branch>.
+  - "lazy commit <branch>", <branch> is <current>: `git pull --ff-only` (only if it has an upstream), `git checkout -b <wrap-up-branch>`, stage and commit with the wrap-up message, `git checkout <branch>`, `git merge --no-ff <wrap-up-branch>`, `git branch -d <wrap-up-branch>`, then push <branch>.
+  - Push is `git push origin <branch>` (`-u` if no upstream). "no push" skips only the push, never the pull.
+  - Stop and report if any step fails or conflicts, or if <branch> does not exist. Never force-push.
 - Rule sync: at session start, compare `~/.claude/CLAUDE.md` with the project's `.claude/backup/CLAUDE.md`. If they differ, the newer file (by modified time) wins: copy it over the older one and say which way it went.
 - Never install anything on this machine (no brew/npm -g/pip/apt/curl|sh). If something must run, use Docker.
 - Never uninstall or remove anything from this machine.

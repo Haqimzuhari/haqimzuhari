@@ -1,5 +1,5 @@
 ## Last session
-2026-12-22: Claude setup initialised with repo-local memory. Repo trimmed to `README.md` and `docker-env.md`.
+2026-12-24: Synced global rules backup with the updated lazy commit rules.
 
 ## Next
 
